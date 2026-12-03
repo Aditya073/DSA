@@ -11,8 +11,8 @@ class Solution {
       Arrays.sort(nums);
       int max = 0;
 
-      for(int i = 0; i < nums.length; i = i+2){
-        max = max + nums[i];
+      for(int i = 0; i < nums.length; i +=2){
+        max += nums[i];
       }
 
       return max;
