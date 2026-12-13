@@ -6,19 +6,18 @@ class Solution {
         for (int i = 0; i < operations.length; i++) {
             if (operations[i].equals("C")) {
                 stack.pop();
-            } else if (operations[i].equals("D") && !stack.isEmpty()) {
-                int num = Integer.valueOf(stack.peek());
+            } else if (operations[i].equals("D")) {
+                int num = stack.peek();
                 num *= 2;
                 stack.push(num);
-            } else if (operations[i].equals("+") && !stack.isEmpty()) {
-                int num1 = Integer.valueOf(stack.pop());
+            } else if (operations[i].equals("+")) {
+                int num1 = stack.pop();
                 int num2 = stack.peek();
                 stack.push(num1);
 
                 stack.push(num1 + num2);
             } else {
-                int val = Integer.valueOf(operations[i]);
-                stack.push(val);
+                stack.push(Integer.valueOf(operations[i]));
             }
         }
 
