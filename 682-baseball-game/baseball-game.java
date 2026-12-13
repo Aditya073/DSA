@@ -25,7 +25,6 @@ class Solution {
             return ans;
 
         while (!stack.isEmpty()) {
-            System.out.println(stack.peek());
             ans += stack.pop();
         }
         return ans;
