@@ -1,21 +1,19 @@
 class Solution {
     public int minOperations(String[] logs) {
-        Deque<Integer> stack = new ArrayDeque<>();
-
+        
+        int count = 0;
         for (int i = 0; i < logs.length; i++) {
-            if (logs[i].equals("../")){
-                if (!stack.isEmpty()) {
-                    stack.pop();
+            if (logs[i].equals("../")) {
+                if (count > 0) {
+                    count--;
                 }
-            }
-            else if (logs[i].equals("./")){
+            } else if (logs[i].equals("./")) {
                 continue;
             } else {
-                System.out.println(i);
-                stack.push(1);
+                count++;
             }
         }
-       
-        return stack.size();
+
+        return count;
     }
 }
