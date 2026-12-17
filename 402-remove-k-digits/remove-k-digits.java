@@ -7,7 +7,6 @@ class Solution {
 
         stack.push(0);
         for (int i = 1; i < num.length(); i++) {
-            char top = num.charAt(stack.peek());
             char curr = num.charAt(i);
 
             while (!stack.isEmpty() && k > 0 && num.charAt(stack.peek()) > curr) {
