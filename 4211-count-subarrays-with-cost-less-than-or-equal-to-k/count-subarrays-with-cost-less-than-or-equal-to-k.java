@@ -1,31 +1,43 @@
+import java.util.*;
+
 class Solution {
     public long countSubarrays(int[] nums, long k) {
 
-        PriorityQueue<int[]> minHeap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
-        PriorityQueue<int[]> maxHeap = new PriorityQueue<>((a, b) -> Integer.compare(b[0], a[0]));
+        Deque<Integer> minDeque = new ArrayDeque<>();
+        Deque<Integer> maxDeque = new ArrayDeque<>();
 
         long ans = 0;
         int left = 0;
 
         for (int right = 0; right < nums.length; right++) {
 
-            minHeap.offer(new int[] { nums[right], right });
-            maxHeap.offer(new int[] { nums[right], right });
+            // Maintain increasing deque (minimum)
+            while (!minDeque.isEmpty() &&
+                    nums[minDeque.peekLast()] > nums[right]) {
+                minDeque.pollLast();
+            }
+            minDeque.offerLast(right);
 
-            while (true) {
-                while (!minHeap.isEmpty() && minHeap.peek()[1] < left)
-                    minHeap.poll();
+            // Maintain decreasing deque (maximum)
+            while (!maxDeque.isEmpty() &&
+                    nums[maxDeque.peekLast()] < nums[right]) {
+                maxDeque.pollLast();
+            }
+            maxDeque.offerLast(right);
 
-                while (!maxHeap.isEmpty() && maxHeap.peek()[1] < left)
-                    maxHeap.poll();
-
-                long cost = ((long) maxHeap.peek()[0] - minHeap.peek()[0])
-                        * (right - left + 1);
-
-                if (cost <= k)
-                    break;
+            // Shrink window if cost exceeds k
+            while ((long) (nums[maxDeque.peekFirst()] - (long) nums[minDeque.peekFirst()]) * (right - left + 1) > k) {
 
                 left++;
+
+                // Remove indices outside window
+                while (!minDeque.isEmpty() && minDeque.peekFirst() < left) {
+                    minDeque.pollFirst();
+                }
+
+                while (!maxDeque.isEmpty() && maxDeque.peekFirst() < left) {
+                    maxDeque.pollFirst();
+                }
             }
 
             ans += right - left + 1;
