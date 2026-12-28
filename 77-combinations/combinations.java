@@ -21,14 +21,15 @@ class Solution {
     }
 
     public void backtracking(int[] nums, int start, List<List<Integer>> ans, List<Integer> choices) {
-        if (choices.size() == k) {
-            ans.add(new ArrayList<>(choices));
+        if (choices.size() == k) { // <>// <1>
+            ans.add(new ArrayList<>(choices)); // <1,2>
+            return;
         }
 
         for (int i = start; i < n; i++) {
-            choices.add(nums[i]);
+            choices.add(nums[i]); //<1> // <1,2>
 
-            backtracking(nums, i + 1, ans, choices);
+            backtracking(nums, i + 1, ans, choices); // i = 1
 
             choices.remove(choices.size() - 1);
         }
