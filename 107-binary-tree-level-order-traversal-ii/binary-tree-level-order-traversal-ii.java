@@ -44,19 +44,21 @@ class Solution {
 
             ans.add(level);
         }
-        if(ans.size() == 1) return ans;
-        
-        int left = 0;
-        int right = ans.size()-1;
-
-        while(left < right){
-            List<Integer> temp = ans.get(left);
-            ans.set(left, ans.get(right));
-            ans.set(right, temp);
-
-            left++;
-            right--;
-        }
+        Collections.reverse(ans);
         return ans;
     }
 }
+// if(ans.size() == 1) return ans;
+        
+//         int left = 0;
+//         int right = ans.size()-1;
+
+//         while(left < right){
+//             List<Integer> temp = ans.get(left);
+//             ans.set(left, ans.get(right));
+//             ans.set(right, temp);
+
+//             left++;
+//             right--;
+//         }
+//         return ans;
